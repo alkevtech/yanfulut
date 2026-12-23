@@ -73,6 +73,10 @@ Kara Tren; tekrarlar ve 1./2. sonlar satırlara açıldı, üçlemeler ve onalt�
 **Ünlü Parçalar** (`js/data/worksheet-famous.js`, en son ünite): dünyada çok bilinen 20 ezgi, kolay flüt düzenlemesi.
 Hepsi kamu malı (geleneksel halk ezgileri ve 1900 öncesi besteciler: Beethoven, Mozart, Grieg, Gruber, Foster, Pierpont);
 söz yazılmaz. Tonlar flütün rahat bölgesine taşındı, ritimler gerektiğinde sadeleştirildi.
+Aynı ezgiler kemanda (Egzersiz Yap · Ünlü Parçalar, 19 parça, `js/violin/worksheet-famous.js`) ve piyanoda (Parçalar,
+20 parça, sağ el melodisi, `js/piano/famous.js`) da var; ikisini de `node tools/build-famous.mjs` flüt ünitesinden üretir.
+Keman sürümü her parçayı kemanda öğretilen notalara uyan bir tona aktarır (harfler de kayar: Re♯ → Mi♯) ve gereken yeni
+notaları (Do, ince Sol, ince Fa, Si bemol) ünitede tanıtır; Dağ Kralının Salonunda kemanın ilk konumuna sığmadığı için yok.
 
 **Ek içerik** (`js/data/worksheet-extra.js`, uygulamaya özgü; toplam 10 ünite + Parçalar, 105 egzersiz):
 - Nefes işareti (Ünite 2), dinamik `p mf f cresc. dim.` (Ünite 3), legato (Ünite 4), natürel ♮ (Ünite 5), donanım (Ünite 6),

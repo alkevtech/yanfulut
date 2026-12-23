@@ -55,6 +55,12 @@ const KATALOG = [
   { tema: 'Keman · Dersler', oyunlar: course(K, 'k', 'keman/', 'Keman') },
   { tema: 'Keman · Egzersiz Yap', oyunlar: units(K, 'k', 'keman/', 'Keman') },
   { tema: 'Piyano · Nota Okuma', oyunlar: course(P, 'p', 'piyano/', 'Piyano') },
+  {
+    tema: 'Piyano · Ünlü Parçalar',
+    oyunlar: P.pieces.exercises
+      .filter((e) => e.piece.startsWith('unlu-'))
+      .map((e) => ({ id: `mz-pp-${e.piece.replace(/^unlu-/, '')}`.slice(0, 40), ad: e.title, kod: 'Piyano · parça', tur: 'oyun', url: `piyano/index.html#/parca/${e.id}`, alet: 'piano', uyeler: [`read-${e.id}`] })),
+  },
 ];
 
 const all = KATALOG.flatMap((t) => t.oyunlar);
