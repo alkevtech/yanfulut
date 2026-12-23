@@ -54,6 +54,7 @@ for (const id of ['flute', 'violin', 'piano']) {
   // Egzersiz Yap (çalışma kağıdı): yalnızca tanıtılmış notalar, ölçüler ölçü sayısına tam uymalı, bağlar aynı notaya
   if (inst.worksheets) {
     const { parseRow } = await import('../js/data/worksheet.js');
+    const { midiOf } = await import('../js/data/notes.js');
     const introduced = new Set();
     for (const u of inst.worksheets) {
       u.newNotes.forEach((n) => {
@@ -63,7 +64,9 @@ for (const id of ['flute', 'violin', 'piano']) {
       for (const ex of u.exercises) {
         const where = `${inst.name} › ${u.title} › ${ex.title}`;
         const items = ex.rows.flatMap(parseRow);
-        const bad = [...new Set(items.filter((i) => !i.rest && !introduced.has(i.note)).map((i) => i.note))];
+        // eş sesli yazım (La♭ = Sol♯, Re♯ = Mi♭) aynı parmakla çalınır: perdeye göre karşılaştırılır
+        const introducedMidi = new Set([...introduced].map(midiOf));
+        const bad = [...new Set(items.filter((i) => !i.rest && !introducedMidi.has(midiOf(i.note))).map((i) => i.note))];
         if (bad.length) problems.push(`${where}: tanıtılmamış nota(lar) ${bad.join(', ')}`);
         items.forEach((it, k) => {
           if (it.tie && (items[k + 1]?.note !== it.note || it.bar === 'final')) problems.push(`${where}: bağ aynı notaya gitmiyor (${k + 1}. öğe)`);

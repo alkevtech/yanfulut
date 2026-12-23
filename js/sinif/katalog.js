@@ -881,6 +881,36 @@ window.SINIF_KATALOG = [
      "ws-katibim",
      "ws-nese"
     ]
+   },
+   {
+    "id": "mz-fws-unlu-parcalar",
+    "ad": "Ünlü Parçalar · Dünyanın her yerinde bilinen 20 ezgi · klasikler ve halk ezgileri, kolay düzenleme",
+    "kod": "Flüt · Egzersiz Yap",
+    "tur": "oyun",
+    "url": "index.html#/egzersiz/unlu-korobeiniki",
+    "alet": "flute",
+    "uyeler": [
+     "ws-unlu-korobeiniki",
+     "ws-unlu-fur-elise",
+     "ws-unlu-mozart-40",
+     "ws-unlu-beethoven-5",
+     "ws-unlu-dag-krali",
+     "ws-unlu-sabah",
+     "ws-unlu-jingle-bells",
+     "ws-unlu-merry-christmas",
+     "ws-unlu-sessiz-gece",
+     "ws-unlu-deck-the-halls",
+     "ws-unlu-saints",
+     "ws-unlu-oh-susanna",
+     "ws-unlu-auld-lang-syne",
+     "ws-unlu-yankee-doodle",
+     "ws-unlu-la-cucaracha",
+     "ws-unlu-michael-row",
+     "ws-unlu-kumbaya",
+     "ws-unlu-this-old-man",
+     "ws-unlu-row-your-boat",
+     "ws-unlu-alouette"
+    ]
    }
   ]
  },

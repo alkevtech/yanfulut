@@ -70,6 +70,10 @@ doğrulanamayan nakarat eklenmedi. Başka türküler, notası (fotoğraf ya da d
 sekizlik vurur). Öğretmenin gönderdiği notalardan: Caddelerde Rüzgar, Fikrimin İnce Gülü (giriş ve ilk dize), Gönül Sayfam ve
 Kara Tren; tekrarlar ve 1./2. sonlar satırlara açıldı, üçlemeler ve onaltılıklar sekizliğe sadeleştirildi.
 
+**Ünlü Parçalar** (`js/data/worksheet-famous.js`, en son ünite): dünyada çok bilinen 20 ezgi, kolay flüt düzenlemesi.
+Hepsi kamu malı (geleneksel halk ezgileri ve 1900 öncesi besteciler: Beethoven, Mozart, Grieg, Gruber, Foster, Pierpont);
+söz yazılmaz. Tonlar flütün rahat bölgesine taşındı, ritimler gerektiğinde sadeleştirildi.
+
 **Ek içerik** (`js/data/worksheet-extra.js`, uygulamaya özgü; toplam 10 ünite + Parçalar, 105 egzersiz):
 - Nefes işareti (Ünite 2), dinamik `p mf f cresc. dim.` (Ünite 3), legato (Ünite 4), natürel ♮ (Ünite 5), donanım (Ünite 6),
   6/8 ölçü (Ünite 7). Her üniteye uzun ses, gam, arpej ve legato alıştırmaları; Ünite 7'ye tam oktav Sol majör, arpej, legato

@@ -14,6 +14,7 @@
 // notaları kullanır (tools/check-course.mjs denetler).
 
 import { KEY_OF, NEW_UNITS, UNIT_ADDITIONS } from './worksheet-extra.js';
+import { FAMOUS_UNIT } from './worksheet-famous.js';
 
 export const SOURCE = 'Learn As You Play Flute çalışma kağıdı, Ünite 1–5; ek alıştırmalar (nefes, dinamik, legato, gam ve arpejler), Ünite 6–10 ve geleneksel ezgiler uygulamaya özgüdür';
 
@@ -796,6 +797,7 @@ for (const u of UNITS) {
   for (const e of u.exercises) if (KEY_OF[e.id]) e.key = KEY_OF[e.id];
 }
 UNITS.splice(UNITS.findIndex((u) => u.id === 'parcalar'), 0, ...NEW_UNITS);
+UNITS.push(FAMOUS_UNIT); // Ünlü Parçalar: en sonda, bütün notalar öğretildikten sonra
 
 export function parseRow(str) {
   const items = [];
