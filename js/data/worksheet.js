@@ -677,6 +677,32 @@ export const UNITS = [
         ],
       },
       {
+        id: 'caddelerde-ruzgar-basit',
+        title: 'Caddelerde Rüzgar (basit)',
+        focus: 'Pes bölgede kolay sürüm · ince notalar yok, yalnızca Si, La ve ince Do yerinde',
+        credit:
+          'Seslendiren: Nilüfer. Gönderilen notadan (notasyon: Musa Çetiner, kolaynota.com) basitleştirildi: ince Mi, Fa, Sol, La, Re ve Do bir oktav aşağıda (pes bölgede) çalınır; flütün en pes notası Do olduğu için "Si Si Si Si Do Si" kısımları ve uzun La yerinde kaldı. Asıl sürüm Ünite 8\'de.',
+        time: 4,
+        bpm: 80,
+        rows: [
+          // A bölümü (iki kez)
+          'E4:.5 E4:.5 E4:.5 E4:.5 F4 E4 | R:.5 E4:.5 E4:.5 E4:.5 A4 E4 | D4:.5 D4:.5 D4:.5 D4:.5 E4 D4 | R:.5 D4:.5 D4:.5 D4:.5 E4 D4',
+          'C4:.5 C4:.5 C4:.5 C4:.5 D4 C4 | R:.5 C4:.5 C4:.5 C4:.5 D4 C4 , | B4:.5 B4:.5 B4:.5 B4:.5 C5 B4 | R:1 B4:.5 B4:.5 C5 B4',
+          'A4:4~ | A4:4 ||',
+          'E4:.5 E4:.5 E4:.5 E4:.5 F4 E4 | R:.5 E4:.5 E4:.5 E4:.5 A4 E4 | D4:.5 D4:.5 D4:.5 D4:.5 E4 D4 | R:.5 D4:.5 D4:.5 D4:.5 E4 D4',
+          'C4:.5 C4:.5 C4:.5 C4:.5 D4 C4 | R:.5 C4:.5 C4:.5 C4:.5 D4 C4 , | B4:.5 B4:.5 B4:.5 B4:.5 C5 B4 | R:1 B4:.5 B4:.5 C5 B4',
+          'A4:4~ | A4:4 ||',
+          // B bölümü, 1. son
+          'D4:.5 D4:.5 D4:.5 D4:.5 A4 E4 | R:.5 D4:.5 D4:.5 D4:.5 A4 G4:.5 F4:.5 | R:.5 E4:.5 E4:.5 E4:.5 F4 E4 | R:.5 C4:.5 C4:.5 C4:.5 D4 C4',
+          'B4:.5 B4:.5 B4:.5 B4:.5 E4:2 | R:.5 E4 D4:.5 C4 B4',
+          'C5:4~ | C5:4 ||',
+          // B bölümü, 2. son
+          'D4:.5 D4:.5 D4:.5 D4:.5 A4 E4 | R:.5 D4:.5 D4:.5 D4:.5 A4 G4:.5 F4:.5 | R:.5 E4:.5 E4:.5 E4:.5 F4 E4 | R:.5 C4:.5 C4:.5 C4:.5 D4 C4',
+          'B4:.5 B4:.5 B4:.5 B4:.5 E4:2 | R:.5 E4 D4:.5 C4 B4',
+          'A4:4~ | A4:4 ||',
+        ],
+      },
+      {
         id: 'katibim',
         title: 'Üsküdar\'a Gider İken (Kâtibim)',
         focus: 'Anonim İstanbul türküsü · ilk kıta, kolay düzenleme · 2/4',
