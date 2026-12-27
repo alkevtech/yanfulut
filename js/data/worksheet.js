@@ -719,6 +719,22 @@ export const UNITS = [
         ],
       },
       {
+        id: 'caddelerde-ruzgar-cok-basit',
+        title: 'Caddelerde Rüzgar (çok basit)',
+        focus: 'En kolay sürüm · yalnızca dörtlük, ikilik ve birlik; tekrarsız, yavaş',
+        credit:
+          'Seslendiren: Nilüfer. Gönderilen notadan (notasyon: Musa Çetiner, kolaynota.com) en kolay sürüm: notalar basit sürümdeki gibi pes bölgede; sekizlikler dörtlüğe çevrildi, bazı geçiş notaları çıkarıldı, tekrarlar yok (A bölümü ve B bölümü bir kez, 2. sonla).',
+        time: 4,
+        bpm: 72,
+        rows: [
+          'E4 E4 F4 E4 | R E4 A4 E4 | D4 D4 E4 D4 | R D4 E4 D4 ,',
+          'C4 C4 D4 C4 | R C4 D4 C4 , | B4 B4 C5 B4 | R B4 C5 B4',
+          'A4:4~ | A4:4 ||',
+          'D4 D4 A4 E4 | R D4 A4 F4 | R E4 F4 E4 | R C4 D4 C4 ,',
+          'B4 B4 E4:2 | E4 D4 C4 B4 | A4:4~ | A4:4 ||',
+        ],
+      },
+      {
         id: 'katibim',
         title: 'Üsküdar\'a Gider İken (Kâtibim)',
         focus: 'Anonim İstanbul türküsü · ilk kıta, kolay düzenleme · 2/4',
