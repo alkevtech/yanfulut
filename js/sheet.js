@@ -491,6 +491,7 @@ export class SheetGame {
     this.results = this.events.map(() => null);
     this.cur = null;
     this.activeRow = null;
+    this.preRow = null;
     this.itemEls.forEach((g) => {
       g.classList.remove('current', 'ok', 'short', 'miss', 'wrong');
       g.querySelector('.dur-fill').setAttribute('width', 0);
@@ -544,15 +545,18 @@ export class SheetGame {
     if (row !== this.activeRow) {
       // Yeni satır ekranın üstüne gelir (üst çubuk ve şeridin hemen altına): altındaki satır da önceden görünür
       this.activeRow = row;
-      const header = document.querySelector('.topbar')?.offsetHeight || 0;
-      this.el.style.setProperty('--live-top', `${header}px`);
-      const cover = header + (this.$('.ws-live').offsetHeight || 0) + 10;
-      const top = this.rowEls[row].getBoundingClientRect().top + window.scrollY - cover;
-      // Son satırlar da üste gelebilsin: sayfa yetmiyorsa altına tam gerektiği kadar boşluk eklenir
-      const rows = this.$('.ws-rows');
-      const need = top + window.innerHeight - document.documentElement.scrollHeight;
-      if (need > 0) rows.style.paddingBottom = `${(parseFloat(rows.style.paddingBottom) || 0) + need + 2}px`;
-      window.scrollTo({ top, behavior: smooth() });
+      this.scrollPage(this.scrollFor(this.rowEls[row].getBoundingClientRect().top + window.scrollY));
+    } else if (this.events[i + 1]?.row !== row && this.rowEls[row + 1] && this.preRow !== row) {
+      // Satırın son notası çalınırken alttaki satır şimdiden tam görünsün: geçişte ilk nota kaçmasın
+      // (kaydırma yumuşak olduğu için ancak yeni satırın ilk notasında başlarsa göz o notayı yakalayamıyordu)
+      this.preRow = row;
+      const r = this.rowEls[row + 1].getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 8 || r.top < this.coverHeight()) {
+        // Alttaki satır ekranın altına tam oturur; satır ekrandan uzunsa üstü, şeridin hemen altına gelir
+        let fit = window.scrollY + r.bottom - window.innerHeight + 16;
+        fit += this.stripState(fit).shift;
+        this.scrollPage(Math.min(this.scrollFor(r.top + window.scrollY), fit));
+      }
     }
     // Uzun satırlarda (dar ekran) notayı yatayda görünür tut
     const scroller = this.rowEls[row].querySelector('.ws-row-scroll');
@@ -562,6 +566,45 @@ export class SheetGame {
       const scale = svg.getBoundingClientRect().width / Number(svg.getAttribute('width'));
       scroller.scrollTo({ left: Math.max(0, geo.x * scale - scroller.clientWidth / 3), behavior: smooth() });
     }
+  }
+
+  /**
+   * Üst çubuk ve canlı şerit: satırlar bunun altına kaydırılır. targetY verilirse o kaydırmanın sonundaki durum:
+   * büyük hedef kartı ekrandan çıkacaksa şerit de açılır. Şerit sayfa akışında olduğu için (yapışkan), açıldığında
+   * altındaki satırlar kendi yüksekliği kadar aşağı kayar: shift bu kaymadır (yoksa kaydırma bitince satır şeridin altında kalır).
+   */
+  stripState(targetY = window.scrollY) {
+    const header = document.querySelector('.topbar')?.offsetHeight || 0;
+    this.el.style.setProperty('--live-top', `${header}px`);
+    const live = this.$('.ws-live');
+    if (live.offsetHeight) return { cover: header + live.offsetHeight + 10, shift: 0 };
+    const stage = this.$('.ws-stage').getBoundingClientRect();
+    const stageGone = stage.bottom - (targetY - window.scrollY) < header + stage.height * 0.05;
+    if (!stageGone) return { cover: header + 10, shift: 0 };
+    this.el.classList.add('stage-off'); // şeridin açılınca kaplayacağı yeri ölç
+    const h = live.offsetHeight;
+    const margin = parseFloat(getComputedStyle(live).marginTop) || 0;
+    this.el.classList.remove('stage-off');
+    return { cover: header + h + 10, shift: h + margin };
+  }
+
+  coverHeight() {
+    return this.stripState().cover;
+  }
+
+  /** Belgedeki y konumu (elTop) şeridin hemen altına gelecek kaydırma; şeridin açılıp açılmayacağı da hesaba katılır */
+  scrollFor(elTop) {
+    const first = elTop - this.stripState().cover;
+    const st = this.stripState(first);
+    return elTop + st.shift - st.cover;
+  }
+
+  /** Sayfayı kaydırır; son satırlar da üste gelebilsin diye sayfa yetmiyorsa altına tam gerektiği kadar boşluk eklenir */
+  scrollPage(top) {
+    const rows = this.$('.ws-rows');
+    const need = top + window.innerHeight - document.documentElement.scrollHeight;
+    if (need > 0) rows.style.paddingBottom = `${(parseFloat(rows.style.paddingBottom) || 0) + need + 2}px`;
+    window.scrollTo({ top, behavior: smooth() });
   }
 
   /** Büyük hedef: nota adı, süre, vuruş noktaları, büyük porte ve parmak resmi */
