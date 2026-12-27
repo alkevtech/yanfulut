@@ -11,6 +11,17 @@ Yan flüt ve keman öğrenmek isteyenler için **çizimli, etkileşimli video de
 
 8 ders: Kemanla Tanış, Kemanı Tutmak, Yay Tutuşu, Boş Teller, La Telinde Parmaklar, Re Telinde Parmaklar, Ritim ve Yay Yönleri, Mi Telinde Parmaklar. Derslerde detaylı keman ve yay çizimleri, keman çalan çocuk, yay tutuşu, yayın tellere dik çekilişi ve 1. pozisyon parmak yeri şeması (klavye üzerinde bantlarla) var. Şarkılar La ve Re majörde, en kolaydan başlayarak: Boş Tel Treni (yalnızca boş teller), Salıncak, Merdiven, Sıcak Çörekler, Tembel Çocuk, Küçük Kuzu, Neşeye Övgü (keman resmi çıkar) ve Daha Dün Annemizin. Örnek notalar keman tınısıyla çalınır, mikrofon en kalın Sol telinden (196 Hz) itibaren dinler; boş tel akordu kaymışsa ince akort vidası, basılı notada parmak yeri önerilir.
 
+## Arayüz düzeni
+
+Üç uygulamanın (flüt, keman, piyano) üstünde aynı düzen var (`js/app.js` · `buildTopbar`, `sections`):
+- **Çalgı seçici** (Flüt · Keman · Piyano) logonun yanında.
+- **Menü**: Ana Sayfa ve enstrümanın bölümleri. Flüt: Dersler, Gün Gün Flüt, Egzersizler, Araçlar. Keman: Dersler, Egzersizler,
+  Araçlar. Piyano: Nota Okuma, Gamlar, Parçalar, Araçlar. Alt sayfalar menüde bölümleriyle yanar (`NAV_GROUP`).
+- **Ana Sayfa** (`#/`): kaldığın yerden devam et ve bölüm kartları (ilerleme sayılarıyla). Ders yolu `#/dersler`'de.
+- **Araçlar** (`#/araclar`): parmak tablosu (piyanoda klavye), akort, metronom.
+- **Egzersizler**: üniteler katlanır; ilk bitmemiş ünite açık gelir. Antrenmanlar ders yolunun içinde (eski `#/antrenman`
+  listesi menüde yok, adresi çalışır).
+
 ## Neler var?
 
 ### 1. Çizimli video dersler

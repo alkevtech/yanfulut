@@ -39,7 +39,8 @@ function route() {
   active = null;
   const [, page, rawId, ...rest] = location.hash.replace(/^#/, '').split('/');
   const id = rawId && decodeURIComponent(rawId);
-  document.querySelectorAll('.nav a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#/${page || ''}`));
+  const group = NAV_GROUP[page || ''] ?? page ?? '';
+  document.querySelectorAll('.nav a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#/${group}`));
   window.scrollTo(0, 0);
   if (page === 'ders' && lessonById(id)) return showLesson(lessonById(id));
   if (page === 'sarki' && songById(id)) return showSong(songById(id));
@@ -57,31 +58,119 @@ function route() {
   // Gün Gün Flüt: gün gün ilerleyen özgün başlangıç kitabı (yalnızca flüt)
   if (page === 'gungun' && instrument().id === 'flute')
     return showGungun([id, ...rest.map(decodeURIComponent)].filter((x) => x != null && x !== ''), { view, pagerHtml, setActive: (g) => (active = g) });
+  if (page === 'dersler') return showPath();
+  if (page === 'araclar') return showTools();
   if (page === 'parmak') return showChart(id);
   if (page === 'akort') return showTuner();
   if (page === 'metronom') return showMetronome();
   showHome();
 }
 
-// --------------------------------------------------------------------- Ana sayfa
+// --------------------------------------------------------------------- Menü ve ana sayfa
+/** Menüde hangi bağlantının yanacağı: alt sayfalar bölümlerine bağlanır */
+const NAV_GROUP = {
+  ders: 'dersler', sarki: 'dersler', antrenman: 'dersler', okuma: 'dersler',
+  gam: 'gamlar', parca: 'parcalar',
+  parmak: 'araclar', akort: 'araclar', metronom: 'araclar',
+};
+
+/** Bölümler (menü ve ana sayfa kartları), enstrümanın içeriğine göre */
+function sections() {
+  const inst = instrument();
+  const piano = inst.id === 'piano';
+  const ws = worksheetList();
+  const wsDone = ws.filter((e) => progress.songStars(`ws-${e.id}`) > 0).length;
+  const doneCount = COURSE.filter(isDone).length;
+  const list = [
+    { href: '#/dersler', nav: piano ? 'Nota Okuma' : 'Dersler', icon: piano ? '𝄞' : '♪', title: piano ? 'Nota Okuma' : 'Dersler',
+      text: piano ? 'Klavyede notaları bul, porteden oku, sol ve fa anahtarında çal; adım adım bir yol.' : 'Video dersler, antrenmanlar ve nota-nokta şarkıları; adım adım bir ders yolu.',
+      count: `${doneCount} / ${COURSE.length}` },
+  ];
+  if (inst.id === 'flute') list.push({ href: '#/gungun', nav: 'Gün Gün Flüt', icon: '📅', title: 'Gün Gün Flüt', text: 'Gün gün ilerleyen başlangıç kitabı: her gün yeni notalar, konu anlatımı, alıştırmalar ve parçalar.' });
+  if (inst.worksheets) list.push({ href: '#/egzersiz', nav: 'Egzersizler', icon: '🎼', title: 'Egzersizler', text: 'Ünite ünite porteden oku, her notayı doğru süre çal. Sonunda ünlü parçalar.', count: `${wsDone} / ${ws.length}` });
+  if (inst.scales) list.push({ href: '#/gamlar', nav: 'Gamlar', icon: '🎹', title: 'Gamlar', text: `${inst.scales.title}: majör ve minör diziler, arpejler, ters yönde çalış.` });
+  if (inst.pieces) list.push({ href: '#/parcalar', nav: 'Parçalar', icon: '🎵', title: 'Parçalar', text: 'Sağ el melodileri ritmiyle: ünlü parçalar ve gönderilen notalar.' });
+  list.push({ href: '#/araclar', nav: 'Araçlar', icon: '🛠️', title: 'Araçlar', text: `${inst.chartTitle}, akort ve metronom.` });
+  return list;
+}
+
+/** Üst menü ve çalgı seçici (üç sayfada aynı; enstrümanın içeriğine göre kurulur) */
+function buildTopbar(inst) {
+  const nav = document.querySelector('.nav');
+  nav.innerHTML = [{ href: '#/', nav: 'Ana Sayfa' }, ...sections()].map((x) => `<a href="${x.href}">${x.nav}</a>`).join('');
+  // Çalgı seçici: göreli adres; gömülü görünümde (ör. önizleme) canlı siteye yeni sekmede
+  const root = inst.id === 'flute' ? './' : '../';
+  const embedded = window.top !== window.self;
+  const LIVE = 'https://alkevtech.github.io/yanfulut/';
+  const items = [['flute', 'Flüt', ''], ['violin', 'Keman', 'keman/'], ['piano', 'Piyano', 'piyano/']];
+  const sw = document.querySelector('.inst-switch') || h('<nav class="inst-switch" aria-label="Çalgı"></nav>');
+  sw.innerHTML = items
+    .map(([id, name, path]) => (id === inst.id
+      ? `<span class="on" aria-current="page">${name}</span>`
+      : `<a href="${embedded ? LIVE + path : root + path || './'}"${embedded ? ' target="_blank" rel="noopener"' : ''}>${name}</a>`))
+    .join('');
+  if (!sw.isConnected) document.querySelector('.logo').after(sw);
+}
+
+/** Ana sayfa: kaldığın yerden devam et ve bölüm kartları */
 function showHome() {
   const nextIdx = COURSE.findIndex((it) => !isDone(it));
   const doneCount = COURSE.filter(isDone).length;
+  const next = nextIdx >= 0 ? COURSE[nextIdx] : null;
   view.innerHTML = '';
-  const page = h(`
-    <section class="home">
+  view.appendChild(h(`
+    <section class="home hub">
       <div class="hero">
         <svg class="hero-mascot" viewBox="40 150 220 220" aria-hidden="true"><g filter="url(#sketchy)">${mascot({ x: 140, y: 290, s: 1.2, wave: true })}</g></svg>
         <div>
           <h1>${instrument().heroTitle}</h1>
           <p>${instrument().heroText}</p>
-          <div class="hero-actions">
-            ${nextIdx >= 0 ? `<a class="btn primary" href="${itemHref(COURSE[nextIdx])}">${doneCount ? 'Devam et' : 'Başla'}: ${itemData(COURSE[nextIdx]).title} ▶</a>` : '<span class="badge">Tüm yolu tamamladın! 🎉</span>'}
-          </div>
+          ${next ? `<a class="btn primary" href="${itemHref(next)}">${doneCount ? 'Kaldığın yerden devam et' : 'Başla'}: ${itemData(next).title} ▶</a>` : '<span class="badge">Ders yolunu tamamladın! 🎉</span>'}
           <div class="progress-bar" aria-label="İlerleme"><span style="width:${(doneCount / COURSE.length) * 100}%"></span></div>
-          <small class="muted">${doneCount} / ${COURSE.length} tamamlandı</small>
+          <small class="muted">${instrument().id === 'piano' ? 'Nota okuma yolu' : 'Ders yolu'}: ${doneCount} / ${COURSE.length} tamamlandı</small>
         </div>
       </div>
+      <div class="hub-cards n${sections().length}">${sections().map((x) => `
+        <a class="hub-card" href="${x.href}">
+          <span class="hub-icon" aria-hidden="true">${x.icon}</span>
+          <span class="hub-text"><b>${x.title}</b><span>${x.text}</span></span>
+          ${x.count ? `<small class="hub-count">${x.count}</small>` : ''}
+        </a>`).join('')}
+      </div>
+    </section>`));
+}
+
+/** Araçlar: parmak tablosu (piyanoda klavye), akort, metronom */
+function showTools() {
+  const inst = instrument();
+  view.innerHTML = '';
+  const tools = [
+    ['#/parmak', inst.id === 'piano' ? '🎹' : '✋', inst.chartTitle, inst.id === 'piano' ? 'Klavyede her notanın yeri ve sesi.' : 'Her notanın parmak resmi, porte yeri ve sesi.'],
+    ['#/akort', '🎯', 'Akort', 'Çaldığın notanın adını ve perdesini gösterir; sesin pes mi tiz mi, görürsün.'],
+    ['#/metronom', '🥁', 'Metronom', 'Hızı ayarla, vuruşları say; ritmi düzenli tutmak için.'],
+  ];
+  view.appendChild(h(`
+    <section class="drill-list-page">
+      <div class="page-head"><h2>Araçlar</h2></div>
+      <div class="hub-cards">${tools.map(([href, icon, title, text]) => `
+        <a class="hub-card" href="${href}"><span class="hub-icon" aria-hidden="true">${icon}</span><span class="hub-text"><b>${title}</b><span>${text}</span></span></a>`).join('')}
+      </div>
+    </section>`));
+}
+
+// --------------------------------------------------------------------- Ders yolu
+function showPath() {
+  const nextIdx = COURSE.findIndex((it) => !isDone(it));
+  const doneCount = COURSE.filter(isDone).length;
+  view.innerHTML = '';
+  const page = h(`
+    <section class="home">
+      <div class="page-head path-head">
+        <h2>${instrument().id === 'piano' ? 'Nota Okuma' : 'Ders yolu'}</h2>
+        ${nextIdx >= 0 ? `<a class="btn primary" href="${itemHref(COURSE[nextIdx])}">${doneCount ? 'Devam et' : 'Başla'}: ${itemData(COURSE[nextIdx]).title} ▶</a>` : '<span class="badge">Tüm yolu tamamladın! 🎉</span>'}
+      </div>
+      <div class="progress-bar" aria-label="İlerleme"><span style="width:${(doneCount / COURSE.length) * 100}%"></span></div>
+      <small class="muted">${doneCount} / ${COURSE.length} tamamlandı</small>
       <div class="path-wrap"><svg class="path-line" aria-hidden="true"></svg><ol class="path"></ol></div>
     </section>`);
   view.appendChild(page);
@@ -140,7 +229,7 @@ function showLesson(lesson) {
   const page = h(`
     <section class="lesson-page">
       <div class="page-head">
-        <a class="back" href="#/">← Ders yolu</a>
+        <a class="back" href="#/dersler">← Ders yolu</a>
         <h2>${lesson.title}</h2>
       </div>
       <div class="player-host"></div>
@@ -157,7 +246,7 @@ function showLesson(lesson) {
         <h3>🎉 Ders tamamlandı!</h3>
         <div class="end-actions">
           ${next ? `<a class="btn primary" href="${itemHref(next)}">Sıradaki: ${itemData(next).title} ▶</a>` : ''}
-          <a class="btn" href="#/">Ders yoluna dön</a>
+          <a class="btn" href="#/dersler">Ders yoluna dön</a>
         </div>`;
       end.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     },
@@ -169,7 +258,7 @@ function showSong(song) {
   view.innerHTML = '';
   const page = h(`
     <section class="song-page">
-      <div class="page-head"><a class="back" href="#/">← Ders yolu</a></div>
+      <div class="page-head"><a class="back" href="#/dersler">← Ders yolu</a></div>
       <div class="game-host"></div>
     </section>`);
   view.appendChild(page);
@@ -185,7 +274,7 @@ function showReading(set) {
   view.innerHTML = '';
   const page = h(`
     <section class="drill-page">
-      <div class="page-head"><a class="back" href="#/">← Ders yolu</a>${pagerHtml(nav, 'alıştırma', k, sets.length)}</div>
+      <div class="page-head"><a class="back" href="#/dersler">← Ders yolu</a>${pagerHtml(nav, 'alıştırma', k, sets.length)}</div>
       <div class="game-host"></div>
     </section>`);
   view.appendChild(page);
@@ -370,16 +459,16 @@ function showWorksheetList() {
   const units = instrument().worksheets;
   const page = h(`
     <section class="drill-list-page ws-list-page">
-      <div class="page-head"><h2>Egzersiz Yap</h2></div>
-      <p class="muted">${instrument().worksheetIntro} Burada nokta birleştirme yok: büyük notayı ve ${instrument().pictureName} izle,
-        her notayı <b>doğru süre</b> boyunca çal. Sonunda kaç notayı doğru, kaçını yanlış çaldığını görürsün.
-        Her ünite yeni notalarını önce tanıtır; egzersizler yalnızca o ana kadar tanıtılan notaları kullanır.
-        Tempoyu egzersiz sayfasında <b>−/+</b> ile kendine göre ayarlayabilirsin.</p>
+      <div class="page-head"><h2>Egzersizler</h2></div>
+      <p class="muted">Büyük notayı ve ${instrument().pictureName} izle, her notayı <b>doğru süre</b> boyunca çal. Her ünite önce yeni
+        notalarını tanıtır. Bir üniteyi açmak için başlığına dokun.</p>
     </section>`);
-  for (const u of units) {
+  const unitDone = (u) => u.exercises.filter((e) => progress.songStars(`ws-${e.id}`) > 0).length;
+  const openIdx = Math.max(0, units.findIndex((u) => unitDone(u) < u.exercises.length));
+  units.forEach((u, ui) => {
     const sec = h(`
-      <div class="ws-unit card">
-        <div class="ws-unit-head"><h3>${u.title}</h3><span class="muted">${u.subtitle}</span></div>
+      <details class="ws-unit card"${ui === openIdx ? ' open' : ''}>
+        <summary class="ws-unit-head"><h3>${u.title}</h3><span class="muted">${u.subtitle}</span><small class="hub-count">${unitDone(u)} / ${u.exercises.length}</small></summary>
         ${u.newNotes.length ? `<div class="ws-new-notes">${u.newNotes.map((n) => `
           <div class="ws-new-note">
             <div class="ws-new-top"><b>${titleName(n)}</b>${staffSvg(n)}<button class="btn ghost small" data-play="${n}">🔊</button></div>
@@ -399,13 +488,13 @@ function showWorksheetList() {
             <span class="stars small">${[1, 2, 3].map((k) => `<span class="${k <= stars ? 'on' : ''}">★</span>`).join('')}</span>
           </a>`;
         }).join('')}</div>
-      </div>`);
+      </details>`);
     sec.addEventListener('click', (e) => {
       const b = e.target.closest('[data-play]');
       if (b) playNote(b.dataset.play, 1.2);
     });
     page.appendChild(sec);
-  }
+  });
   page.appendChild(h(`<p class="muted small-print">Kaynak: ${instrument().worksheetSource}.</p>`));
   view.appendChild(page);
 }
@@ -751,18 +840,7 @@ export async function boot(id) {
   COURSE = inst.course;
   document.title = inst.appTitle;
   document.querySelector('.logo-name').textContent = inst.appTitle;
-  const other = document.querySelector('.other-instrument');
-  if (other && inst.other) {
-    // Gömülü görünümde (ör. Claude önizlemesi) göreli adres çalışmaz: canlı siteye git
-    const embedded = window.top !== window.self;
-    other.href = embedded ? inst.other.live : inst.other.href;
-    if (embedded) other.target = '_blank';
-    other.textContent = `${inst.other.name} →`;
-  }
-
-  // Egzersiz Yap bölümü yalnızca çalışma kağıdı olan enstrümanda görünür
-  const wsLink = document.querySelector('.nav-worksheet');
-  if (wsLink) wsLink.hidden = !inst.worksheets;
+  buildTopbar(inst);
 
   // Sıfırlama iki tıklamayla onaylanır (bazı gömülü görünümlerde confirm() çalışmaz)
   const resetBtn = document.getElementById('reset-progress');
