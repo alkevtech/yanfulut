@@ -870,6 +870,7 @@ window.SINIF_KATALOG = [
     "uyeler": [
      "ws-masal-anlat-baba",
      "ws-caddelerde-ruzgar-basit",
+     "ws-caddelerde-ruzgar-cok-basit",
      "ws-katibim"
     ]
    },
