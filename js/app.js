@@ -7,6 +7,7 @@ import { DotsGame } from './dots.js';
 import { DrillGame } from './drill.js';
 import { SheetGame } from './sheet.js';
 import { showGungun } from './gungun.js';
+import { mountNoteTest } from './notetest.js';
 import { sinifBagla } from './sinif-kayit.js';
 import { ReadingGame, readingKind } from './reading.js';
 import { progress } from './progress.js';
@@ -586,12 +587,20 @@ function showChart(selected) {
       <ul class="key-list">${info.items.map((t) => `<li>${t}</li>`).join('')}</ul>`;
     detail.querySelector('[data-act=play]').addEventListener('click', () => playNote(n, 1.5));
     history.replaceState(null, '', `#/parmak/${n}`);
+    current = n;
+    test?.setNote(n);
   };
   page.querySelector('.note-grid').addEventListener('click', (e) => {
     const b = e.target.closest('.note-btn');
     if (b) select(b.dataset.note);
   });
+  let current = selected;
+  let test = null;
   select(selected);
+  // Kendini dene: mikrofonla seçili notayı ya da rastgele notaları dinler (js/notetest.js); sayfadan çıkınca mikrofon kapanır
+  const cleanups = [];
+  test = mountNoteTest(page, { getNote: () => current, onCleanup: (f) => cleanups.push(f) });
+  active = { destroy: () => cleanups.splice(0).forEach((f) => f()) };
 }
 
 // --------------------------------------------------------------------- Akort
