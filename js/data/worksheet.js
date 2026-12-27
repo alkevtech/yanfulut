@@ -14,6 +14,7 @@
 // notaları kullanır (tools/check-course.mjs denetler).
 
 import { KEY_OF, NEW_UNITS, UNIT_ADDITIONS } from './worksheet-extra.js';
+import { FAMOUS_UNIT } from './worksheet-famous.js';
 
 export const SOURCE = 'Learn As You Play Flute çalışma kağıdı, Ünite 1–5; ek alıştırmalar (nefes, dinamik, legato, gam ve arpejler), Ünite 6–10 ve geleneksel ezgiler uygulamaya özgüdür';
 
@@ -86,14 +87,6 @@ export const UNITS = [
         time: 4,
         bpm: 80,
         rows: ['G4 A4 B4:2 | A4 B4 C5:2 | B4 A4 G4:2 | A4:2 A4:2', 'C5 B4 A4:2 | B4 A4 G4:2 | A4 B4 C5 A4 | G4:2 G4:2'],
-      },
-      {
-        id: 'u1-corek',
-        title: 'Sıcak Çörekler',
-        focus: 'Geleneksel İngiliz ezgisi (Hot Cross Buns) · üç nota',
-        time: 4,
-        bpm: 80,
-        rows: ['B4 A4 G4:2 | B4 A4 G4:2 | G4 G4 G4 G4 | A4 A4 A4 A4', 'B4 A4 G4:2 | B4 A4 G4:2 | G4 G4 A4 A4 | B4 A4 G4:2'],
       },
       {
         id: 'u1-ninni',
@@ -390,14 +383,6 @@ export const UNITS = [
         rows: ['B4:2! R:2 || A4 B4 C5 B4 | A4 Bb4 C5 Bb4 | A4 B4 A4 G4', 'A4 Bb4 A4 G4 | G4 B4 D5 B4 | F4 Bb4 D5 Bb4 | G4:2 B4:2 | A4 Bb4 A4 G4 | G4:4'],
       },
       {
-        id: 'u5-yildiz',
-        title: 'Küçük Yıldız',
-        focus: 'Geleneksel Fransız ezgisi (Ah vous dirai-je, maman) · Fa majör',
-        time: 4,
-        bpm: 80,
-        rows: ['F4 F4 C5 C5 | D5 D5 C5:2 | Bb4 Bb4 A4 A4 | G4 G4 F4:2', 'C5 C5 Bb4 Bb4 | A4 A4 G4:2 | C5 C5 Bb4 Bb4 | A4 A4 G4:2', 'F4 F4 C5 C5 | D5 D5 C5:2 | Bb4 Bb4 A4 A4 | G4 G4 F4:2'],
-      },
-      {
         id: 'u5-hans',
         title: 'Küçük Hans',
         focus: 'Geleneksel Alman ezgisi (Hänschen klein) · Sol majör',
@@ -422,14 +407,6 @@ export const UNITS = [
           'A4 A4 A4:2 | A4 A4 A4:2 | A4 C5 F4 G4 | A4:4',
           'Bb4 Bb4 Bb4 Bb4 | Bb4 A4 A4 A4 | C5 C5 Bb4 G4 | F4:4',
         ],
-      },
-      {
-        id: 'u5-kuzu',
-        title: 'Küçük Kuzu',
-        focus: 'Geleneksel ezgi (Mary Had a Little Lamb) · Sol majör',
-        time: 4,
-        bpm: 88,
-        rows: ['B4 A4 G4 A4 | B4 B4 B4:2 | A4 A4 A4:2 | B4 D5 D5:2', 'B4 A4 G4 A4 | B4 B4 B4 B4 | A4 A4 B4 A4 | G4:4'],
       },
     ],
   },
@@ -471,25 +448,6 @@ export const UNITS = [
         rows: ['F4 G4 F4 E4 | F#4 G4 F#4 E4 | F4 E4 D4:2 | F#4 E4 D4:2', 'D4 F#4 A4 D5 | D5 A4 F#4 D4 | D4 F4 A4 D5 | D5:4'],
       },
       {
-        id: 'u6-ciftlik',
-        title: 'Ali Baba\'nın Çiftliği',
-        focus: 'Geleneksel ezgi (Old MacDonald Had a Farm) · Sol majör',
-        time: 4,
-        bpm: 96,
-        rows: ['G4 G4 G4 D4 | E4 E4 D4:2 | B4 B4 A4 A4 | G4:3 D4', 'G4 G4 G4 D4 | E4 E4 D4:2 | B4 B4 A4 A4 | G4:4'],
-      },
-      {
-        id: 'u6-tembel',
-        title: 'Tembel Çocuk',
-        focus: 'Geleneksel Fransız ezgisi (Frère Jacques) · sekizlikler',
-        time: 4,
-        bpm: 88,
-        rows: [
-          'G4 A4 B4 G4 | G4 A4 B4 G4 | B4 C5 D5:2 | B4 C5 D5:2',
-          'D5:.5 E5:.5 D5:.5 C5:.5 B4 G4 | D5:.5 E5:.5 D5:.5 C5:.5 B4 G4 | G4 D4 G4:2 | G4 D4 G4:2',
-        ],
-      },
-      {
         id: 'u6-ordek',
         title: 'Küçük Ördekler',
         focus: 'Geleneksel Alman ezgisi (Alle meine Entchen) · ince Mi',
@@ -515,47 +473,12 @@ export const UNITS = [
         rows: ['D4:.5 D4:.5 | E4 D4 G4 | F#4:2 D4:.5 D4:.5 | E4 D4 A4 | G4:2 D4:.5 D4:.5', 'D5 B4 G4 | F#4 E4 C5:.5 C5:.5 | B4 G4 A4 | G4:2'],
       },
       {
-        id: 'u6-londra',
-        title: 'Londra Köprüsü',
-        focus: 'Geleneksel İngiliz ezgisi (London Bridge) · noktalı dörtlük',
-        time: 4,
-        bpm: 84,
-        rows: ['D5:1.5 E5:.5 D5 C5 | B4 C5 D5:2 | A4 B4 C5:2 | B4 C5 D5:2', 'D5:1.5 E5:.5 D5 C5 | B4 C5 D5:2 | A4:2 D5:2 | B4 G4:2 R:1'],
-      },
-      {
         id: 'u6-eve-donus',
         title: 'Eve Dönüş',
         focus: 'Dvořák, Yeni Dünya Senfonisi Largo teması (1893) · yavaş ve şarkı gibi',
         time: 4,
         bpm: 60,
         rows: ['B4:1.5 D5:.5 D5:2 | B4:1.5 A4:.5 G4:2 | A4 B4 D5 B4 | A4:4', 'B4:1.5 D5:.5 D5:2 | B4:1.5 A4:.5 G4:2 | A4 B4 A4 G4 | G4:4'],
-      },
-      {
-        id: 'u6-grace',
-        title: 'Amazing Grace',
-        focus: 'Geleneksel ilahi ezgisi (New Britain) · 3/4, bağ ve sekizlikler',
-        time: 3,
-        pickup: 1,
-        bpm: 76,
-        rows: [
-          'D4 | G4:2 B4:.5 G4:.5 | B4:2 A4 | G4:2 E4 | D4:2 D4',
-          'G4:2 B4:.5 G4:.5 | B4:2 A4 | D5:3~ | D5:2 B4',
-          'D5:1.5 B4:.5 D5:.5 B4:.5 | G4:2 D4 | E4:1.5 G4:.5 G4:.5 E4:.5 | D4:2 D4',
-          'G4:2 B4:.5 G4:.5 | B4:2 A4 | G4:2',
-        ],
-      },
-      {
-        id: 'u6-nese',
-        title: 'Neşeye Övgü (Sol majör)',
-        focus: 'Beethoven, 9. Senfoni (1824) · Sol majör, orta bölümüyle',
-        time: 4,
-        bpm: 84,
-        rows: [
-          'B4 B4 C5 D5 | D5 C5 B4 A4 | G4 G4 A4 B4 | B4:1.5 A4:.5 A4:2',
-          'B4 B4 C5 D5 | D5 C5 B4 A4 | G4 G4 A4 B4 | A4:1.5 G4:.5 G4:2',
-          'A4 A4 B4 G4 | A4 B4:.5 C5:.5 B4 G4 | A4 B4:.5 C5:.5 B4 A4 | G4 A4 D4:2',
-          'B4 B4 C5 D5 | D5 C5 B4 A4 | G4 G4 A4 B4 | A4:1.5 G4:.5 G4:2',
-        ],
       },
     ],
   },
@@ -643,18 +566,18 @@ export const UNITS = [
         id: 'caddelerde-ruzgar',
         title: 'Caddelerde Rüzgar',
         focus: 'Gönderilen notadan · tekrarlarıyla birlikte, 1. ve 2. sonla',
-        credit: 'Notaya alan: Serap Akbulut. Tekrar işaretleri satırlara açılarak yazıldı.',
+        credit: 'Seslendiren: Nilüfer. Notaya alan: Serap Akbulut; Musa Çetiner\'in notasyonuyla (kolaynota.com) karşılaştırıldı: bölüm sonlarındaki La ve Do iki ölçü bağlı tutulur. Tekrar işaretleri satırlara açılarak yazıldı.',
         time: 4,
         bpm: 88,
         rows: [
           'E5:.5 E5:.5 E5:.5 E5:.5 F5 E5 | R:.5 E5:.5 E5:.5 E5:.5 A5 E5 | D5:.5 D5:.5 D5:.5 D5:.5 E5 D5 | R:.5 D5:.5 D5:.5 D5:.5 E5 D5',
-          'C5:.5 C5:.5 C5:.5 C5:.5 D5 C5 | R:.5 C5:.5 C5:.5 C5:.5 D5 C5 | B4:.5 B4:.5 B4:.5 B4:.5 C5 B4 | R:1 B4:.5 B4:.5 C5 B4 | A4:4',
+          'C5:.5 C5:.5 C5:.5 C5:.5 D5 C5 | R:.5 C5:.5 C5:.5 C5:.5 D5 C5 | B4:.5 B4:.5 B4:.5 B4:.5 C5 B4 | R:1 B4:.5 B4:.5 C5 B4 | A4:4~ | A4:4',
           'E5:.5 E5:.5 E5:.5 E5:.5 F5 E5 | R:.5 E5:.5 E5:.5 E5:.5 A5 E5 | D5:.5 D5:.5 D5:.5 D5:.5 E5 D5 | R:.5 D5:.5 D5:.5 D5:.5 E5 D5',
-          'C5:.5 C5:.5 C5:.5 C5:.5 D5 C5 | R:.5 C5:.5 C5:.5 C5:.5 D5 C5 | B4:.5 B4:.5 B4:.5 B4:.5 C5 B4 | R:1 B4:.5 B4:.5 C5 B4 | A4:4',
+          'C5:.5 C5:.5 C5:.5 C5:.5 D5 C5 | R:.5 C5:.5 C5:.5 C5:.5 D5 C5 | B4:.5 B4:.5 B4:.5 B4:.5 C5 B4 | R:1 B4:.5 B4:.5 C5 B4 | A4:4~ | A4:4',
           'D5:.5 D5:.5 D5:.5 D5:.5 A5 E5 | R:.5 D5:.5 D5:.5 D5:.5 A5 G5:.5 F5:.5 | R:.5 E5:.5 E5:.5 E5:.5 F5 E5 | R:.5 C5:.5 C5:.5 C5:.5 D5 C5',
-          'B4:.5 B4:.5 B4:.5 B4:.5 E5:2 | R:.5 E5 D5:.5 C5 B4 | C5:4',
+          'B4:.5 B4:.5 B4:.5 B4:.5 E5:2 | R:.5 E5 D5:.5 C5 B4 | C5:4~ | C5:4',
           'D5:.5 D5:.5 D5:.5 D5:.5 A5 E5 | R:.5 D5:.5 D5:.5 D5:.5 A5 G5:.5 F5:.5 | R:.5 E5:.5 E5:.5 E5:.5 F5 E5 | R:.5 C5:.5 C5:.5 C5:.5 D5 C5',
-          'B4:.5 B4:.5 B4:.5 B4:.5 E5:2 | R:.5 E5 D5:.5 C5 B4 | A4:4',
+          'B4:.5 B4:.5 B4:.5 B4:.5 E5:2 | R:.5 E5 D5:.5 C5 B4 | A4:4~ | A4:4',
         ],
       },
       {
@@ -767,20 +690,6 @@ export const UNITS = [
           'D4:.5 E4:.5 F4:.5 G4:.5 | A4:.5 Bb4:.5 A4:.5 G4:.5 | F4:.5 E4:.5 D4 | E4:.5 G4:.5 F4:.5 E4:.5 | E4:.5 D4:.5 D4:.5 E4:.5 | E4:2',
         ],
       },
-      {
-        id: 'nese',
-        title: 'Neşeye Övgü (Fa majör)',
-        focus: 'Kolay düzenleme · Fa majör, noktalı dörtlük ve sekizlik',
-        credit: 'Ludwig van Beethoven, 9. Senfoni (1824). Üçüncü satırın sonunda pes Do yerine ince Do çalınır.',
-        time: 4,
-        bpm: 80,
-        rows: [
-          'A4 A4 Bb4 C5 | C5 Bb4 A4 G4 | F4 F4 G4 A4 | A4:1.5 G4:.5 G4:2',
-          'A4 A4 Bb4 C5 | C5 Bb4 A4 G4 | F4 F4 G4 A4 | G4:1.5 F4:.5 F4:2',
-          'G4 G4 A4 F4 | G4 A4:.5 Bb4:.5 A4 F4 | G4 A4:.5 Bb4:.5 A4 G4 | F4 G4 C5:2',
-          'A4 A4 Bb4 C5 | C5 Bb4 A4 G4 | F4 F4 G4 A4 | G4:1.5 F4:.5 F4:2',
-        ],
-      },
     ],
   },
 ];
@@ -796,6 +705,7 @@ for (const u of UNITS) {
   for (const e of u.exercises) if (KEY_OF[e.id]) e.key = KEY_OF[e.id];
 }
 UNITS.splice(UNITS.findIndex((u) => u.id === 'parcalar'), 0, ...NEW_UNITS);
+UNITS.push(FAMOUS_UNIT); // Ünlü Parçalar: en sonda, bütün notalar öğretildikten sonra
 
 export function parseRow(str) {
   const items = [];

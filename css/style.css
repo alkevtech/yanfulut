@@ -167,7 +167,11 @@ h1, h2, h3 { line-height: 1.15; margin: 0 0 0.3em; }
 .nav a { text-decoration: none; padding: 4px 14px; border-radius: 999px; font-weight: 600; }
 .nav a:hover { background: var(--paper-2); }
 .nav a.active { background: var(--ink); color: var(--paper); }
-.nav a.other-instrument { border: 2px dashed var(--ink); }
+/* Çalgı seçici: Flüt · Keman · Piyano */
+.inst-switch { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; padding: 2px; gap: 2px; margin-right: auto; }
+.inst-switch a, .inst-switch span { padding: 2px 12px; border-radius: 999px; font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+.inst-switch a:hover { background: var(--paper-2); }
+.inst-switch .on { background: var(--ink); color: var(--paper); }
 
 .embed-note {
   margin: 12px auto 0; max-width: 1008px; width: calc(100% - 32px);
@@ -917,3 +921,31 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 24px 16
 .sinif-rozet span { color: var(--coral, #b8741a); margin-left: 4px; }
 .sinif-rozet span.hata { color: #c4432b; }
 @media print { .sinif-rozet { display: none; } }
+
+/* Ana sayfa ve Araçlar: bölüm kartları */
+.hub .hero { margin-bottom: 8px; }
+.hub-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 18px; }
+.hub-card { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 4px 14px; padding: 18px; border: 2px solid var(--ink); border-radius: 16px; background: var(--paper); color: inherit; text-decoration: none; box-shadow: 0 4px 0 var(--ink); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.hub-card:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+.hub-card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+.hub-icon { grid-row: span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--paper-2); font-size: 1.6rem; font-family: 'Noto Music', 'Baloo 2', sans-serif; }
+.hub-text { display: grid; gap: 4px; }
+.hub-text b { font-size: 1.2rem; }
+.hub-text span { color: var(--muted); line-height: 1.4; }
+.hub-cards.n4 { grid-template-columns: repeat(2, 1fr); }
+.hub-cards.n3 { grid-template-columns: repeat(3, 1fr); }
+.hub-count { grid-column: 2; justify-self: start; font-weight: 700; padding: 1px 10px; border-radius: 999px; background: var(--paper-2); }
+/* Ders yolu sayfasının başı */
+.path-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.path-head + .progress-bar { margin-top: 8px; }
+/* Egzersizler: katlanır üniteler */
+details.ws-unit > summary { cursor: pointer; list-style: none; }
+details.ws-unit > summary::-webkit-details-marker { display: none; }
+details.ws-unit > summary::before { content: '▸'; font-weight: 700; margin-right: 2px; transition: transform 0.15s; display: inline-block; }
+details.ws-unit[open] > summary::before { transform: rotate(90deg); }
+details.ws-unit > summary .hub-count { margin-left: auto; }
+details.ws-unit:not([open]) { padding-bottom: 14px; }
+@media (max-width: 640px) {
+  .inst-switch { margin-right: 0; }
+  .hub-cards, .hub-cards.n3, .hub-cards.n4 { grid-template-columns: 1fr; }
+}

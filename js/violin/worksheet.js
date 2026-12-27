@@ -3,6 +3,7 @@
 // Her ünite yeni notalarını "newNotes" ile tanıtır; egzersizler yalnızca o üniteye kadar tanıtılan notaları
 // kullanır (tools/check-course.mjs denetler). Ezgiler telif süresi dolmuş geleneksel ezgilerdir.
 
+import { VIOLIN_FAMOUS_UNIT } from './worksheet-famous.js';
 export const SOURCE = 'Uygulamaya özgü keman alıştırmaları; ezgiler telif süresi dolmuş geleneksel ve klasik ezgiler';
 
 export const UNITS = [
@@ -364,3 +365,6 @@ export const UNITS = [
     ],
   },
 ];
+
+// Ünlü Parçalar (tools/build-famous.mjs üretir): en sonda, gereken yeni notaları kendisi tanıtır
+UNITS.push(VIOLIN_FAMOUS_UNIT);
