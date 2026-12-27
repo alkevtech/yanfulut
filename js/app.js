@@ -158,6 +158,36 @@ function showTools() {
     </section>`));
 }
 
+/** Arama için sadeleştirilmiş metin: küçük harf, şapka/nokta/çengel yok (ı → i, ü → u, ş → s …) */
+const fold = (t) => String(t).toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+/** Bir liste sayfasının başına arama kutusu: yazdıkça kartlar süzülür. groups: [{ el, cards: [{ el, text }] }] */
+function searchBox(placeholder, groups, { onSearch } = {}) {
+  const box = h(`<div class="search-box">
+    <input type="search" placeholder="${placeholder}" aria-label="${placeholder}" autocomplete="off" />
+    <span class="muted search-msg" aria-live="polite"></span>
+  </div>`);
+  const input = box.querySelector('input');
+  const msg = box.querySelector('.search-msg');
+  input.addEventListener('input', () => {
+    const q = fold(input.value.trim());
+    let found = 0;
+    for (const g of groups) {
+      let any = false;
+      for (const c of g.cards) {
+        const hit = !q || fold(c.text).includes(q);
+        c.el.hidden = !hit;
+        if (hit) any = true;
+        if (hit && q) found++;
+      }
+      g.el.hidden = !!q && !any;
+    }
+    onSearch?.(q);
+    msg.textContent = q ? (found ? `${found} sonuç` : 'Bulunamadı. Başka bir kelime dene.') : '';
+  });
+  return box;
+}
+
 // --------------------------------------------------------------------- Ders yolu
 function showPath() {
   const nextIdx = COURSE.findIndex((it) => !isDone(it));
@@ -362,10 +392,11 @@ function showPieceList() {
       <p class="muted">Sağ el melodisi ritmiyle, kitaptaki gibi: ikilik, noktalı notalar, sekizlikler, suslar ve bağlar.
         Notaları sırayla çal; bağlı notayı (⌒) tekrar çalma, suslarda bekle. Önce bölüm bölüm, sonra baştan sona.</p>
     </section>`);
+  const pieceGroups = [];
   for (const pc of list) {
     const parts = pc.parts.map((id) => exercises.find((e) => e.id === id)).filter(Boolean);
     const done = parts.filter((e) => progress.songStars(`read-${e.id}`) > 0).length;
-    page.appendChild(
+    const card = page.appendChild(
       h(`<div class="ws-unit card scale-key">
         <div class="ws-unit-head"><h3>${pc.title}</h3><span class="muted">${done} / ${parts.length} alıştırma</span></div>
         <p>${pc.credit}<br><span class="muted">${pc.tempo}</span></p>
@@ -378,7 +409,10 @@ function showPieceList() {
           .join('')}</div>
       </div>`),
     );
+    // Aranan metin: parçanın adı ve kaynağı (besteci, ton)
+    pieceGroups.push({ el: card, cards: [{ el: card, text: `${pc.title} ${pc.credit} ${pc.tempo}` }] });
   }
+  page.querySelector('.page-head').after(searchBox('Parça ara… (ör. Für Elise, Mozart)', pieceGroups));
   view.appendChild(page);
 }
 
@@ -465,6 +499,7 @@ function showWorksheetList() {
     </section>`);
   const unitDone = (u) => u.exercises.filter((e) => progress.songStars(`ws-${e.id}`) > 0).length;
   const openIdx = Math.max(0, units.findIndex((u) => unitDone(u) < u.exercises.length));
+  const groups = [];
   units.forEach((u, ui) => {
     const sec = h(`
       <details class="ws-unit card"${ui === openIdx ? ' open' : ''}>
@@ -493,8 +528,17 @@ function showWorksheetList() {
       const b = e.target.closest('[data-play]');
       if (b) playNote(b.dataset.play, 1.2);
     });
+    // Aranan metin: parçanın adı, açıklaması ve ünitenin adı
+    groups.push({ el: sec, open: ui === openIdx, cards: [...sec.querySelectorAll('.drill-card')].map((el, k) => ({ el, text: `${u.exercises[k].title} ${u.exercises[k].focus} ${u.title}` })) });
     page.appendChild(sec);
   });
+  const search = searchBox('Parça ya da egzersiz ara… (ör. Caddelerde Rüzgar)', groups, {
+    onSearch: (q) => {
+      groups.forEach((g) => (g.el.open = q ? !g.el.hidden : g.open));
+      page.classList.toggle('searching', !!q); // aramada yalnızca bulunan kartlar: nota resimleri ve konu açıklamaları gizlenir
+    },
+  });
+  page.querySelector('.page-head').after(search);
   page.appendChild(h(`<p class="muted small-print">Kaynak: ${instrument().worksheetSource}.</p>`));
   view.appendChild(page);
 }

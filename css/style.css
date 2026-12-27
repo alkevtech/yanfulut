@@ -949,3 +949,9 @@ details.ws-unit:not([open]) { padding-bottom: 14px; }
   .inst-switch { margin-right: 0; }
   .hub-cards, .hub-cards.n3, .hub-cards.n4 { grid-template-columns: 1fr; }
 }
+
+/* Liste sayfalarında arama kutusu (Egzersizler, piyano Parçalar) */
+.search-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 16px; }
+.search-box input { flex: 1 1 280px; max-width: 520px; font: inherit; font-size: 1.05rem; padding: 10px 16px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); }
+.search-box input:focus { outline: 3px solid var(--coral, #ff6b5a); outline-offset: 2px; }
+.ws-list-page.searching .ws-new-notes, .ws-list-page.searching .ws-concepts { display: none; }
