@@ -204,7 +204,7 @@ export function wrongNoteText(heard, targetId) {
   return `${text} ${fix || 'Parmaklarını resimle karşılaştır.'}`;
 }
 
-function micPanel(card, onCleanup, { onFrame, target }) {
+export function micPanel(card, onCleanup, { onFrame, target }) {
   const panel = h(`
     <div class="mic">
       <div class="meter" aria-hidden="true"><span></span></div>

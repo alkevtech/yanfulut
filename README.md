@@ -19,6 +19,9 @@ Yan flüt ve keman öğrenmek isteyenler için **çizimli, etkileşimli video de
   Araçlar. Piyano: Nota Okuma, Gamlar, Parçalar, Araçlar. Alt sayfalar menüde bölümleriyle yanar (`NAV_GROUP`).
 - **Ana Sayfa** (`#/`): kaldığın yerden devam et ve bölüm kartları (ilerleme sayılarıyla). Ders yolu `#/dersler`'de.
 - **Araçlar** (`#/araclar`): parmak tablosu (piyanoda klavye), akort, metronom.
+- **Kendini dene** (Parmak Tablosu'nun altında, `js/notetest.js`): mikrofon dinler. "Bu notayı dene" seçili notayı çalınca
+  doğru/yanlış/oktav uyarısı ve akort önerisi verir; "Nota testi" 10 rastgele nota sorar (yanlışta parmak resmi açılır), sonunda
+  ilk denemede doğru sayısı ve yıldız. Algılama `NoteMatcher` (±70 sent, 0,7 sn tutma).
 - **Egzersizler**: üniteler katlanır; ilk bitmemiş ünite açık gelir. Antrenmanlar ders yolunun içinde (eski `#/antrenman`
   listesi menüde yok, adresi çalışır).
 - **Tekrar yok**: ders yolundaki şarkılar ve Gün Gün Flüt kitabındaki parçalar Egzersizler'de ayrıca yer almaz
