@@ -735,6 +735,28 @@ export const UNITS = [
         ],
       },
       {
+        id: 'game-of-thrones-basit',
+        title: 'Game of Thrones (basit)',
+        focus: 'Gönderilen kolay piyano notasından · Sol minör, 3/4 · tek ince nota ince Re',
+        credit:
+          'Müzik: Ramin Djawadi (Game of Thrones dizisinin jenerik müziği). Gönderilen kolay piyano düzenlemesinden (lucky37, CC-BY): sağ el melodisi, flütte çalınabilsin diye beş ses yukarı, Sol minöre aktarıldı (en pes nota pes Do). Aksan ve staccato işaretleri yazılmadı; tempo 168 yerine 120.',
+        key: 'Gm',
+        time: 3,
+        bpm: 120,
+        rows: [
+          'mp D5 G4 Bb4:.5 C5:.5 | D5 G4 Bb4:.5 C5:.5 | D5 G4 Bb4:.5 C5:.5 | D5 G4 Bb4:.5 C5:.5',
+          'D5 G4 B4:.5 C5:.5 | D5 G4 B4:.5 C5:.5 | D5 G4 B4:.5 C5:.5 | D5 G4 B4:.5 C5:.5 ,',
+          'D5:3 | G4:3 | Bb4:.5 C5:.5 D5:2 | G4:2 Bb4:.5 C5:.5',
+          'A4 D4 F4:.5 G4:.5 | A4 D4 F4:.5 G4:.5 | A4 D4 F4:.5 G4:.5 | A4 D4 F4 ,',
+          'C5:3 | F4:3 | Bb4:.5 A4:.5 C5:2 | F4:2 Bb4:.5 A4:.5',
+          'G4 C4 Eb4:.5 F4:.5 | G4 C4 Eb4:.5 F4:.5 | G4 C4 Eb4:.5 F4:.5 | G4 C4 Eb4 ,',
+          'mf D5:3 | G4:3 | Bb4:.5 C5:.5 D5:2 | G4:2 Bb4:.5 C5:.5',
+          'A4 D4 F4:.5 G4:.5 | A4 D4 F4:.5 G4:.5 | A4 D4 F4:.5 G4:.5 | A4 D4 F4 ,',
+          'C5:3 | F4:3 | Bb4:.5 A4:.5 C5:2 | F4:2 Bb4:.5 A4:.5',
+          'G4 D4 Eb4:.5 F4:.5 | G4 D4 Eb4:.5 F4:.5 | G4 D4 Eb4:.5 F4:.5 | G4 D4 G4 ||',
+        ],
+      },
+      {
         id: 'katibim',
         title: 'Üsküdar\'a Gider İken (Kâtibim)',
         focus: 'Anonim İstanbul türküsü · ilk kıta, kolay düzenleme · 2/4',
