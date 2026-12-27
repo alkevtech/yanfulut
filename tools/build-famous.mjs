@@ -3,7 +3,7 @@
 //   js/piano/famous.js             Piyano · Parçalar: sağ el melodisi (rhythmStaff biçimi; dinamik, nefes ve legato işaretleri yok)
 // Flüt ünitesi değişince yeniden çalıştır:  node tools/build-famous.mjs
 import { writeFileSync } from 'node:fs';
-import { FAMOUS_UNIT } from '../js/data/worksheet-famous.js';
+import { FAMOUS_SOURCE } from '../js/data/worksheet-famous.js';
 import { KEY_SIGNATURES, KEY_NAMES } from '../js/data/worksheet.js';
 
 const LETTER = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -61,7 +61,7 @@ const allowed = new Set([...VIOLIN_TAUGHT, ...VIOLIN_NEW].map(midiOf));
 
 const violin = [];
 const skipped = [];
-for (const e of FAMOUS_UNIT.exercises) {
+for (const e of FAMOUS_SOURCE) {
   const key = e.key || 'C';
   const notes = notesOf(e.rows).map(midiOf);
   let best = null;
@@ -125,7 +125,7 @@ const strip = (row) =>
 const SIG = (e) => e.sig || `${e.time}/4`;
 const pieces = [];
 const exercises = [];
-for (const e of FAMOUS_UNIT.exercises) {
+for (const e of FAMOUS_SOURCE) {
   const pid = e.id.replace(/^unlu-/, 'unlu-');
   const exId = `${pid}-tamami`;
   const rows = e.rows.map(strip);

@@ -3,10 +3,10 @@
 // Düzenlemeler bu uygulama için yapıldı: tonlar flütün rahat bölgesine taşındı, ritimler gerektiğinde sadeleştirildi.
 // Nota yazımı worksheet.js'teki gibidir (parseRow). Bütün notalar 10. üniteye kadar öğretilir.
 
-export const FAMOUS_UNIT = {
+const FAMOUS_ALL = {
   id: 'unlu-parcalar',
   title: 'Ünlü Parçalar',
-  subtitle: 'Dünyanın her yerinde bilinen 20 ezgi · klasikler ve halk ezgileri, kolay düzenleme',
+  subtitle: 'Dünyada çok bilinen ezgiler · klasikler ve halk ezgileri, kolay düzenleme',
   newNotes: [],
   concepts: [],
   exercises: [
@@ -294,3 +294,11 @@ export const FAMOUS_UNIT = {
     },
   ],
 };
+
+/** Keman ve piyano sürümlerinin kaynağı: bütün parçalar (tools/build-famous.mjs) */
+export const FAMOUS_SOURCE = FAMOUS_ALL.exercises;
+
+// Flütte başka bölümde zaten olan parçalar bu ünitede gösterilmez (tekrar olmasın): Für Elise Gün Gün Flüt'te (16. ve 20. gün),
+// Yankee Doodle Ünite 6'da. Keman ve piyanoda başka kopyaları olmadığı için orada kalırlar.
+const FLUTE_ELSEWHERE = new Set(['unlu-fur-elise', 'unlu-yankee-doodle']);
+export const FAMOUS_UNIT = { ...FAMOUS_ALL, exercises: FAMOUS_ALL.exercises.filter((e) => !FLUTE_ELSEWHERE.has(e.id)) };

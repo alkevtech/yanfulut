@@ -21,6 +21,9 @@ Yan flüt ve keman öğrenmek isteyenler için **çizimli, etkileşimli video de
 - **Araçlar** (`#/araclar`): parmak tablosu (piyanoda klavye), akort, metronom.
 - **Egzersizler**: üniteler katlanır; ilk bitmemiş ünite açık gelir. Antrenmanlar ders yolunun içinde (eski `#/antrenman`
   listesi menüde yok, adresi çalışır).
+- **Tekrar yok**: ders yolundaki şarkılar ve Gün Gün Flüt kitabındaki parçalar Egzersizler'de ayrıca yer almaz
+  (Sıcak Çörekler, Küçük Kuzu, Küçük Yıldız, Tembel Çocuk, Neşeye Övgü, Ali Baba'nın Çiftliği, Londra Köprüsü, Amazing Grace,
+  Greensleeves ve ikinci İyi ki Doğdun kaldırıldı). İki oktavlık Küçük Yıldız oktav çalışması olarak kaldı.
 
 ## Neler var?
 
@@ -81,7 +84,8 @@ doğrulanamayan nakarat eklenmedi. Başka türküler, notası (fotoğraf ya da d
 sekizlik vurur). Öğretmenin gönderdiği notalardan: Caddelerde Rüzgar, Fikrimin İnce Gülü (giriş ve ilk dize), Gönül Sayfam ve
 Kara Tren; tekrarlar ve 1./2. sonlar satırlara açıldı, üçlemeler ve onaltılıklar sekizliğe sadeleştirildi.
 
-**Ünlü Parçalar** (`js/data/worksheet-famous.js`, en son ünite): dünyada çok bilinen 20 ezgi, kolay flüt düzenlemesi.
+**Ünlü Parçalar** (`js/data/worksheet-famous.js`, en son ünite): dünyada çok bilinen ezgiler, kolay flüt düzenlemesi
+(flütte 18; Für Elise ve Yankee Doodle flütte başka bölümde olduğu için bu ünitede gösterilmez).
 Hepsi kamu malı (geleneksel halk ezgileri ve 1900 öncesi besteciler: Beethoven, Mozart, Grieg, Gruber, Foster, Pierpont);
 söz yazılmaz. Tonlar flütün rahat bölgesine taşındı, ritimler gerektiğinde sadeleştirildi.
 Aynı ezgiler kemanda (Egzersiz Yap · Ünlü Parçalar, 19 parça, `js/violin/worksheet-famous.js`) ve piyanoda (Parçalar,
@@ -89,7 +93,7 @@ Aynı ezgiler kemanda (Egzersiz Yap · Ünlü Parçalar, 19 parça, `js/violin/w
 Keman sürümü her parçayı kemanda öğretilen notalara uyan bir tona aktarır (harfler de kayar: Re♯ → Mi♯) ve gereken yeni
 notaları (Do, ince Sol, ince Fa, Si bemol) ünitede tanıtır; Dağ Kralının Salonunda kemanın ilk konumuna sığmadığı için yok.
 
-**Ek içerik** (`js/data/worksheet-extra.js`, uygulamaya özgü; toplam 10 ünite + Parçalar, 105 egzersiz):
+**Ek içerik** (`js/data/worksheet-extra.js`, uygulamaya özgü; toplam 10 ünite + Parçalar + Ünlü Parçalar, 112 egzersiz):
 - Nefes işareti (Ünite 2), dinamik `p mf f cresc. dim.` (Ünite 3), legato (Ünite 4), natürel ♮ (Ünite 5), donanım (Ünite 6),
   6/8 ölçü (Ünite 7). Her üniteye uzun ses, gam, arpej ve legato alıştırmaları; Ünite 7'ye tam oktav Sol majör, arpej, legato
   oktavlar ve Kayıkçı (Row, Row, Row Your Boat, 6/8); Ünite 8'e Fa majör, La minör (doğal ve armonik) ve Greensleeves.

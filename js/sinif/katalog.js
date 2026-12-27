@@ -684,7 +684,6 @@ window.SINIF_KATALOG = [
      "ws-u1-e7",
      "ws-u1-e8",
      "ws-u1-e9",
-     "ws-u1-corek",
      "ws-u1-ninni",
      "ws-u1-gece"
     ]
@@ -762,10 +761,8 @@ window.SINIF_KATALOG = [
      "ws-u5-e3",
      "ws-u5-e4",
      "ws-u5-e5",
-     "ws-u5-yildiz",
      "ws-u5-hans",
      "ws-u5-zil",
-     "ws-u5-kuzu",
      "ws-u5-natürel",
      "ws-u5-fa-beslisi",
      "ws-u5-ton"
@@ -782,15 +779,10 @@ window.SINIF_KATALOG = [
      "ws-u6-e1",
      "ws-u6-e2",
      "ws-u6-e3",
-     "ws-u6-ciftlik",
-     "ws-u6-tembel",
      "ws-u6-ordek",
      "ws-u6-yankee",
      "ws-u6-dogdun",
-     "ws-u6-londra",
      "ws-u6-eve-donus",
-     "ws-u6-grace",
-     "ws-u6-nese",
      "ws-u6-gam",
      "ws-u6-arpej",
      "ws-u6-legato"
@@ -832,8 +824,7 @@ window.SINIF_KATALOG = [
      "ws-u8-fa-gam",
      "ws-u8-la-minor",
      "ws-u8-ton",
-     "ws-u8-legato",
-     "ws-u8-greensleeves"
+     "ws-u8-legato"
     ]
    },
    {
@@ -849,8 +840,7 @@ window.SINIF_KATALOG = [
      "ws-u9-re-arpej",
      "ws-u9-mi-bemol",
      "ws-u9-sib-gam",
-     "ws-u9-kromatik",
-     "ws-u9-dogdun-re"
+     "ws-u9-kromatik"
     ]
    },
    {
@@ -878,20 +868,18 @@ window.SINIF_KATALOG = [
     "alet": "flute",
     "uyeler": [
      "ws-masal-anlat-baba",
-     "ws-katibim",
-     "ws-nese"
+     "ws-katibim"
     ]
    },
    {
     "id": "mz-fws-unlu-parcalar",
-    "ad": "Ünlü Parçalar · Dünyanın her yerinde bilinen 20 ezgi · klasikler ve halk ezgileri, kolay düzenleme",
+    "ad": "Ünlü Parçalar · Dünyada çok bilinen ezgiler · klasikler ve halk ezgileri, kolay düzenleme",
     "kod": "Flüt · Egzersiz Yap",
     "tur": "oyun",
     "url": "index.html#/egzersiz/unlu-korobeiniki",
     "alet": "flute",
     "uyeler": [
      "ws-unlu-korobeiniki",
-     "ws-unlu-fur-elise",
      "ws-unlu-mozart-40",
      "ws-unlu-beethoven-5",
      "ws-unlu-dag-krali",
@@ -903,7 +891,6 @@ window.SINIF_KATALOG = [
      "ws-unlu-saints",
      "ws-unlu-oh-susanna",
      "ws-unlu-auld-lang-syne",
-     "ws-unlu-yankee-doodle",
      "ws-unlu-la-cucaracha",
      "ws-unlu-michael-row",
      "ws-unlu-kumbaya",
