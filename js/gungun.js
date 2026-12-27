@@ -88,6 +88,8 @@ function showDays(days, { view }) {
     <p class="muted">Her gün bir adım: hedefleri oku, konuyu öğren, yeni notaların parmaklarını gör, alıştırmaları ve parçaları çal.
       Uygulama her notayı ve süresini dinler; çaldığın her alıştırma yıldızla işaretlenir. Her beş günde bir tekrar günü var.</p>
     ${today ? `<a class="card hg-today" href="#/gungun/${dayKey(today)}"><span class="node-kind">Sıradaki</span><b>${dayLabel(today)} · ${today.title}</b><span>${(today.goals || []).slice(0, 3).join(' · ')}</span></a>` : ''}
+    <div class="search-box"><input type="search" placeholder="Gün, nota ya da parça ara… (ör. Kuzucuk, Fa diyez, 6/8)" aria-label="Gün Gün Flüt'te ara" autocomplete="off" /><span class="muted search-msg" aria-live="polite"></span></div>
+    <div class="drill-cards hg-results" hidden></div>
     <div class="drill-cards hg-days"></div>
     <p class="small-print muted">Gün Gün Flüt, bu uygulama için yazılmış özgün bir başlangıç kitabıdır. Parçalar, kamu malı geleneksel ezgilerin
       ve klasik eserlerin basit düzenlemeleri ile kitap için yazılmış özgün bestelerdir.</p>
@@ -103,7 +105,46 @@ function showDays(days, { view }) {
       </a>`);
     }),
   );
+  bindSearch(page, days);
   view.appendChild(page);
+}
+
+/** Arama için sadeleştirilmiş metin: küçük harf, Türkçe harfler sade (ı → i, ü → u, ş → s …) */
+const fold = (t) => String(t).toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+/** Günler sayfasındaki arama: günlerin başlık, hedef ve yeni notalarında; günlerin alıştırma ve parçalarında */
+function bindSearch(page, days) {
+  const input = page.querySelector('.search-box input');
+  const msg = page.querySelector('.search-msg');
+  const results = page.querySelector('.hg-results');
+  const hide = [page.querySelector('.hg-days'), page.querySelector('.hg-today')].filter(Boolean);
+  // Aranacak her şey bir kez hazırlanır
+  const index = days.flatMap((d) => [
+    { d, it: null, text: fold(`${dayLabel(d)} ${d.title} ${(d.goals || []).join(' ')} ${(d.newNotes || []).map(titleName).join(' ')} ${(d.sections || []).map((x) => x.title).join(' ')}`) },
+    ...d.items.filter((it) => it.kind !== 'test').map((it) => ({ d, it, text: fold(`${it.title} ${it.text || ''} ${it.credit || ''} ${it.sig || (it.time ? `${it.time}/4` : '')}`) })),
+  ]);
+  input.addEventListener('input', () => {
+    const q = fold(input.value.trim());
+    hide.forEach((el) => (el.hidden = !!q));
+    results.hidden = !q;
+    if (!q) {
+      msg.textContent = '';
+      results.innerHTML = '';
+      return;
+    }
+    const hits = index.filter((x) => x.text.includes(q)).sort((a, b) => (a.it ? 1 : 0) - (b.it ? 1 : 0)); // önce günler, sonra alıştırmalar
+    msg.textContent = hits.length ? `${hits.length} sonuç` : 'Bulunamadı. Başka bir kelime dene.';
+    results.replaceChildren(
+      ...hits.slice(0, 60).map(({ d, it }) =>
+        it
+          ? h(`<a class="drill-card" href="#/gungun/${dayKey(d)}${playable(it) ? `/${it.id}` : ''}">
+              <span class="node-kind">${dayLabel(d)} · ${it.kind === 'parca' ? '🎵 Parça' : it.kind === 'info' ? '💡 Isınma' : '✏️ Alıştırma'}</span>
+              <b>${it.title}</b><span>${it.text || ''}</span>${playable(it) ? starsHtml(starsOf(it)) : ''}</a>`)
+          : h(`<a class="drill-card ${isReview(d) ? 'hg-test' : ''}" href="#/gungun/${dayKey(d)}">
+              <span class="node-kind">📅 ${dayLabel(d)}</span><b>${d.title}</b><span>${(d.goals || []).slice(0, 3).join(' · ')}</span></a>`),
+      ),
+    );
+  });
 }
 
 function showDay(d, days, { view, pagerHtml }) {
