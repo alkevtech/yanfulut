@@ -757,6 +757,24 @@ export const UNITS = [
         ],
       },
       {
+        id: 'game-of-thrones-cok-basit',
+        title: 'Game of Thrones (çok basit)',
+        focus: 'En kolay sürüm · yalnızca dörtlük ve ikilik; tekrarsız, yavaş · Sol minör',
+        credit:
+          'Müzik: Ramin Djawadi. Gönderilen kolay piyano düzenlemesinden (lucky37, CC-BY) en kolay sürüm: basit sürümdeki gibi Sol minörde; sekizlik çiftleri tek dörtlüğe indi, Si natürelli bölüm ve tekrar eden ikinci yarı çıkarıldı, kısa bir sonla biter.',
+        key: 'Gm',
+        time: 3,
+        bpm: 96,
+        rows: [
+          'mp D5 G4 C5 | D5 G4 C5 | D5 G4 C5 | D5 G4 C5 ,',
+          'D5:3 | G4:3 | C5 D5:2 | G4:2 C5 ,',
+          'A4 D4 G4 | A4 D4 G4 | A4 D4 G4 | A4 D4 F4 ,',
+          'C5:3 | F4:3 | Bb4 C5:2 | F4:2 A4 ,',
+          'G4 C4 F4 | G4 C4 F4 | G4 C4 F4 | G4 C4 Eb4 ,',
+          'G4 D4 F4 | G4:3 ||',
+        ],
+      },
+      {
         id: 'katibim',
         title: 'Üsküdar\'a Gider İken (Kâtibim)',
         focus: 'Anonim İstanbul türküsü · ilk kıta, kolay düzenleme · 2/4',

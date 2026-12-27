@@ -872,6 +872,7 @@ window.SINIF_KATALOG = [
      "ws-caddelerde-ruzgar-basit",
      "ws-caddelerde-ruzgar-cok-basit",
      "ws-game-of-thrones-basit",
+     "ws-game-of-thrones-cok-basit",
      "ws-katibim"
     ]
    },
