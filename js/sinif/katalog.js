@@ -868,6 +868,7 @@ window.SINIF_KATALOG = [
     "alet": "flute",
     "uyeler": [
      "ws-masal-anlat-baba",
+     "ws-caddelerde-ruzgar-basit",
      "ws-katibim"
     ]
    },
