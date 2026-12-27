@@ -597,6 +597,22 @@ export const UNITS = [
         ],
       },
       {
+        id: 'fikrimin-ince-gulu-basit',
+        title: 'Fikrimin İnce Gülü (basit)',
+        focus: 'Pes bölgede kolay sürüm · giriş ve son dize pes Re–Mi–Fa ile; inen ezgi yerinde',
+        credit:
+          'Müzik: Sadettin Kaynak. Gönderilen yan flüt notasından (Erkan Başer) basitleştirildi: giriş ve son dize bir oktav aşağıda (pes Re, Mi, Fa); ortadaki inen ezgi pes Mi\'de bittiği için yerinde kaldı, yalnızca başındaki iki sekizlik incedir. Asıl sürüm hemen yukarıda.',
+        time: 3,
+        bpm: 88,
+        rows: [
+          'D4 E4 F4 | E4:3 | D4 E4 F4 | E4:3 ,',
+          'E5:.5 D5:.5 C5:.5 B4:.5 A4 | G4 A4 B4 | G4:.5 A4:.5 G4:.5 F4:.5 F4:.5 E4:.5 | E4:3 ,',
+          'D4 E4 F4 | E4:3 | D4 E4 F4 | E4:3 ,',
+          'E5:.5 D5:.5 C5:.5 B4:.5 A4 | G4 A4 B4 | G4:.5 A4:.5 G4:.5 F4:.5 F4:.5 E4:.5 | E4:3 ,',
+          'D4:2 E4 | E4 E4:2 | D4 E4 F4 | E4:3 ||',
+        ],
+      },
+      {
         id: 'gonul-sayfam',
         title: 'Gönül Sayfam',
         focus: 'Gönderilen notadan · La minör, Sol diyezli · tekrarı ve 1./2. sonuyla',

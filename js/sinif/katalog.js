@@ -819,6 +819,7 @@ window.SINIF_KATALOG = [
      "ws-u8-e3",
      "ws-caddelerde-ruzgar",
      "ws-fikrimin-ince-gulu",
+     "ws-fikrimin-ince-gulu-basit",
      "ws-gonul-sayfam",
      "ws-kara-tren",
      "ws-u8-fa-gam",
